@@ -387,3 +387,42 @@ Jangan menambah fitur, paket, atau layar di luar dokumen ini.
 Jika ada hal yang ambigu atau bertentangan, **tanyakan dahulu;** jangan menebak. Laporkan terus terang apa yang sudah dijalankan dan apa yang belum diuji (terutama kamera dan izin yang butuh perangkat nyata).
 
 Di akhir, berikan ringkasan: file yang dibuat, hasil flutter analyze , flutter test , dan build, serta daftar keterbatasan yang diketahui.
+
+# Visual Design Guidelines
+
+## Design Direction
+
+MyAttend uses a creative visual identity called **Playful Pastel Workspace**, combining soft neo-brutalism, pastel color blocking, and friendly productivity-oriented layouts.
+
+## Color Palette
+
+- Sky Blue: #B8E6F5
+- Soft Peach: #FFD6C2
+- Butter Yellow: #FFE69A
+- Mint Green: #D7EBCB
+- Lavender: #E6D9F7
+- Warm Cream: #FFFDF8
+- Ink Black: #252525
+- Muted Gray: #777777
+
+## Component Guidelines
+
+- Cards use pastel backgrounds, rounded corners, and subtle dark outlines.
+- Buttons use pill-shaped geometry and clear interaction states.
+- Input fields use consistent borders, spacing, and readable labels.
+- Typography must maintain a clear hierarchy and readable contrast.
+- Icons must use a consistent visual style.
+- Decorative elements must not interfere with primary actions or information.
+
+## Layout Guidelines
+
+- Each screen may use a distinct composition while maintaining a consistent design system.
+- The dashboard is the primary visual centerpiece.
+- Asymmetric layouts and color blocking are allowed when they improve visual hierarchy.
+- All interface text must remain in Indonesian.
+
+## Implementation Constraints
+
+- Visual redesign must not change existing business logic, data models, storage behavior, authentication, or navigation contracts.
+- No new product features may be introduced through the redesign.
+- The existing functional and technical requirements remain authoritative.

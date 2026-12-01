@@ -1,141 +1,267 @@
-<!DOCTYPE html>
-
-<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;min-height:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-container-lowest":"#ffffff","on-secondary":"#ffffff","surface-container-low":"#f1f3ff","surface-tint":"#495f84","primary-fixed":"#d6e3ff","secondary-fixed":"#98f4da","tertiary-fixed":"#81f9c5","surface-container-highest":"#d7e2ff","on-primary-fixed":"#001b3d","background":"#f9f9ff","surface-container":"#e8edff","on-tertiary-container":"#1fa779","error":"#ba1a1a","inverse-primary":"#b1c7f2","tertiary-fixed-dim":"#63dcaa","inverse-surface":"#1d3052","surface-dim":"#cadaff","surface-container-high":"#e0e8ff","on-error":"#ffffff","tertiary-container":"#003322","on-surface-variant":"#44474e","surface-bright":"#f9f9ff","primary-fixed-dim":"#b1c7f2","on-secondary-container":"#00725e","error-container":"#ffdad6","on-primary":"#ffffff","on-tertiary-fixed-variant":"#005138","on-secondary-fixed-variant":"#005142","on-secondary-fixed":"#002019","primary-container":"#142c4e","tertiary":"#001c11","on-primary-container":"#7e94bc","on-tertiary":"#ffffff","on-primary-fixed-variant":"#31476b","outline-variant":"#c4c6cf","on-surface":"#041b3c","primary":"#001735","on-background":"#041b3c","secondary":"#006b58","on-tertiary-fixed":"#002114","secondary-container":"#98f4da","on-error-container":"#93000a","surface-variant":"#d7e2ff","secondary-fixed-dim":"#7cd7be","outline":"#74777f","surface":"#f9f9ff","inverse-on-surface":"#edf0ff"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"margin":"1rem","space-xs":"0.25rem","space-sm":"0.5rem","gutter":"1rem","space-lg":"1.5rem","space-md":"1rem","space-xl":"2rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["30px",{lineHeight:"38px",fontWeight:"700"}],"headline-md":["20px",{lineHeight:"28px",fontWeight:"600"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"400"}],"label-sm":["10px",{lineHeight:"14px",fontWeight:"700"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"600"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"700"}],"label-md":["12px",{lineHeight:"16px",fontWeight:"600"}],"label-lg":["14px",{lineHeight:"20px",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"400"}]}}}}</script><style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen relative antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 inset-x-0 z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-10 px-5 flex items-center justify-between text-on-surface select-none"><span class="font-label-md text-label-md font-semibold tracking-tight">08:55</span><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">signal_cellular_4_bar</span><span class="material-symbols-outlined text-[16px]">wifi</span><span class="material-symbols-outlined text-[18px]">battery_full</span></div></div><div class="h-14 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Kembali" class="w-11 h-11 -ml-space-xs rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-transform" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight truncate max-w-[200px]">Dashboard Presensi</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Bantuan &amp; Notifikasi" class="w-11 h-11 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[22px]">help_outline</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-24 pb-12 px-margin bg-surface"><div class="flex flex-col w-full space-y-4">
-<!-- Top App Actions / Header Summary Strip -->
-<div class="flex items-center justify-between px-1">
-<div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Presensi Digital</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Sistem Kehadiran Karyawan</span>
-</div>
-<div class="flex items-center space-x-1.5">
-<button aria-label="Riwayat Cepat" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container active:scale-95 transition-all shadow-sm" type="button">
-<span class="material-symbols-outlined text-[20px]">history</span>
-</button>
-<button aria-label="Keluar Sesi" class="w-10 h-10 rounded-full flex items-center justify-center bg-surface-container-low text-error hover:bg-error-container active:scale-95 transition-all shadow-sm" type="button">
-<span class="material-symbols-outlined text-[20px]">logout</span>
-</button>
-</div>
-</div>
-<!-- Account Information Card -->
-<div class="w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm flex items-center justify-between">
-<div class="flex items-center space-x-3 min-w-0">
-<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 text-primary">
-<span class="material-symbols-outlined text-[24px]">person</span>
-</div>
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fbf9f4;}body{overscroll-behavior:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary":"#ffffff","tertiary-container":"#f6dd92","secondary-container":"#b9e7f6","surface-tint":"#765848","on-background":"#1b1c19","inverse-on-surface":"#f2f1ec","secondary":"#386571","on-primary-fixed-variant":"#5c4132","on-secondary-fixed-variant":"#1d4d59","tertiary":"#6e5d1f","primary":"#765848","on-primary":"#ffffff","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","surface-container-high":"#eae8e3","error":"#ba1a1a","primary-fixed-dim":"#e6beab","on-secondary-fixed":"#001f27","on-tertiary-fixed":"#231b00","on-surface-variant":"#50443f","inverse-primary":"#e6beab","on-error-container":"#93000a","on-secondary-container":"#3c6976","secondary-fixed":"#bceaf9","secondary-fixed-dim":"#a0cedc","on-tertiary-fixed-variant":"#554507","outline":"#82746e","surface-variant":"#e4e2de","error-container":"#ffdad6","on-tertiary-container":"#726022","on-primary-container":"#7a5b4b","tertiary-fixed-dim":"#dcc57c","outline-variant":"#d4c3bc","on-surface":"#1b1c19","surface-bright":"#fbf9f4","background":"#fbf9f4","surface-dim":"#dbdad5","surface-container-highest":"#e4e2de","on-primary-fixed":"#2b160a","on-error":"#ffffff","primary-fixed":"#ffdbca","tertiary-fixed":"#fae195","surface-container":"#efeee9","primary-container":"#ffd6c2","surface":"#fbf9f4","surface-container-low":"#f5f3ee","inverse-surface":"#30312e"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"space-xs":"0.25rem","gutter-sm":"0.75rem",margin:"1.25rem","space-sm":"0.5rem","space-lg":"1.25rem","space-md":"1rem","margin-sm":"1rem",gutter:"1rem","space-xl":"1.75rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{lineHeight:"16px",fontWeight:"500"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"700"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"500"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-md":["18px",{lineHeight:"24px",fontWeight:"700"}],"headline-lg":["22px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"800"}],"headline-xl-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"700"}]}}}};</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="MyAttend Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCxxjp_zaK4bmzZvTKy18SdYmwjNymlcQ6i1LD-_OuEL3lAAss7vvAvTpC4biUT4ZfGOLGnFdhe9ux30rwRV1_LfDc4XkrK8cP1elnYMLHubDbDArIsbyDCPrJ6Jt9hxrranlQEM4BDmSILDx_MTOjKJoDyKhRzh14txGf3PCzFGJc0WUJTWz-rn-okiYSe0TA4QEBRsklLPus5NQa06-rcQbfT7ErXEhey5zTa6WKI"><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md text-on-surface leading-none tracking-tight">MyAttend</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Beranda</span></div></div><div class="flex items-center flex-shrink-0"><button id="btnLogout" onclick="document.getElementById('logoutModal').classList.remove('hidden')" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FFD6C2] rounded-full border-2 border-[#252525] shadow-[2px_2px_0px_#252525] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#252525] transition-all cursor-pointer"><span class="material-symbols-outlined text-[18px] text-[#252525]">logout</span><span class="font-label-sm text-label-sm text-[#252525] font-extrabold">Keluar</span></button></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-16 pb-28 bg-surface"><div class="flex flex-col w-full pb-8 select-none">
+<!-- Top User Profile Greeting & Date Badge -->
+<div class="flex flex-col gap-space-sm mb-space-lg">
+<div class="flex items-center justify-between">
 <div class="flex flex-col min-w-0">
-<div class="flex items-center space-x-1.5">
-<span class="w-2 h-2 rounded-full bg-secondary shrink-0"></span>
-<span class="font-label-md text-label-md text-secondary tracking-tight">Akun Aktif</span>
+<div class="inline-flex items-center gap-space-xs">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tracking-tight font-extrabold">Halo, Putri Lestari</span>
+<span class="text-xl animate-bounce">👋</span>
 </div>
-<p class="font-body-md text-body-md text-on-surface font-medium truncate mt-0.5">gooby771@gmail.com</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant font-medium mt-0.5 truncate">
+          UI Designer • Kantor Pusat Bandung
+        </p>
 </div>
+<!-- Neo-brutalist avatar mini sticker badge -->
+<div class="relative flex-shrink-0">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#252525] shadow-[2px_2px_0px_#252525] bg-[#FFE69A] flex items-center justify-center">
+<svg class="w-8 h-8 text-[#252525]" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#B8E6F5" height="70" rx="24" stroke="#252525" stroke-width="6" width="70" x="15" y="15"></rect>
+<circle cx="38" cy="45" fill="#252525" r="6"></circle>
+<circle cx="62" cy="45" fill="#252525" r="6"></circle>
+<path d="M36 62C43 72 57 72 64 62" stroke="#252525" stroke-linecap="round" stroke-width="6"></path>
+</svg>
 </div>
-<div class="shrink-0 pl-2">
-<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container">
-<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span class="absolute -top-1 -right-1 flex h-4 w-4">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D7EBCB] opacity-75"></span>
+<span class="relative inline-flex rounded-full h-4 w-4 bg-[#D7EBCB] border-2 border-[#252525]"></span>
 </span>
 </div>
 </div>
-<!-- Daily Attendance Card (Primary Focus) -->
-<div class="w-full bg-surface-container-lowest rounded-xl p-4 shadow-sm space-y-4">
-<!-- Card Header with Pill Badge & Date -->
-<div class="flex items-start justify-between pb-3 border-b-0">
-<div class="space-y-1">
-<div class="inline-flex items-center space-x-1.5 bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full">
-<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<span class="font-label-md text-label-md">Presensi Hari Ini Selesai</span>
+<!-- Date pill badge with brutalist border -->
+<div class="flex items-center gap-space-xs">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-[#D7EBCB] rounded-full border-2 border-[#252525] shadow-[2px_2px_0px_#252525]">
+<span class="text-xs">🗓️</span>
+<span class="font-label-sm text-label-sm text-[#252525] font-extrabold uppercase tracking-wide">Kamis, 24 Oktober 2024</span>
 </div>
-<p class="font-body-sm text-body-sm text-on-surface-variant pt-0.5">Rabu, 18 November 2026</p>
+
 </div>
-<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full">
-        Shift Pagi
+</div>
+<!-- Hero Clock & Asymmetric Attendance Overview Card -->
+<div class="relative bg-[#B8E6F5] rounded-[24px] border-2 border-[#252525] shadow-[4px_4px_0px_#252525] p-space-md mb-space-xl overflow-hidden">
+<!-- Playful decorative background sticker elements -->
+<div class="absolute -right-3 -top-3 w-16 h-16 bg-[#FFE69A] rounded-full border-2 border-[#252525] opacity-40 pointer-events-none rotate-12 flex items-center justify-center font-bold text-2xl text-[#252525]">
+      ✦
+    </div>
+<!-- Top badge row in card -->
+<div class="flex items-center justify-between mb-space-md relative z-10">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-[#FFFDF8] rounded-full border-2 border-[#252525] shadow-[2px_2px_0px_#252525]">
+<span class="material-symbols-outlined text-[16px] text-[#252525]" style="font-variation-settings: 'FILL' 1;">nest_clock_farsight_analog</span>
+<span class="font-label-sm text-label-sm text-[#252525] font-extrabold">WAKTU REAL-TIME</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-1 bg-[#D7EBCB] rounded-full border-2 border-[#252525] shadow-[1.5px_1.5px_0px_#252525]">
+<span class="font-label-sm text-label-sm text-[#252525] font-black uppercase">Tepat Waktu</span>
+</div>
+</div>
+<!-- Center Live Clock Display -->
+<div class="flex flex-col items-center justify-center my-space-xs text-center relative z-10">
+<div class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#FFE69A] rounded-[20px] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] w-full max-w-[280px]">
+<span class="w-3 h-3 rounded-full bg-[#ba1a1a] border border-[#252525] animate-ping"></span>
+<span class="font-headline-xl text-headline-xl text-[#252525] font-black tracking-tight tabular-nums" id="liveClock">16:08:46</span>
+<span class="font-label-sm text-label-sm text-[#252525] font-extrabold bg-[#FFFDF8] px-1.5 py-0.5 rounded border border-[#252525]">WIB</span>
+</div>
+
+</div>
+<!-- Asymmetric Check In & Check Out Sub-cards -->
+<div class="grid grid-cols-2 gap-space-sm mt-space-md pt-space-xs relative z-10">
+<!-- Check In Subcard -->
+<div class="bg-[#E6D9F7] rounded-[18px] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-[10px] text-[#252525] font-black uppercase tracking-wider">Masuk (In)</span>
+<span class="material-symbols-outlined text-[18px] text-[#252525]">login</span>
+</div>
+<div class="my-1">
+<span class="font-headline-md text-headline-md text-[#252525] font-black">08:15</span>
+<span class="text-[10px] font-bold text-[#252525] ml-0.5">WIB</span>
+</div>
+<div class="mt-1">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#D7EBCB] rounded-md border border-[#252525] text-[10px] font-extrabold text-[#252525]">
+<span class="material-symbols-outlined text-[12px]">verified</span>
+            Foto OK
+          </span>
+</div>
+</div>
+<!-- Check Out Subcard -->
+<div class="bg-[#FFFDF8] rounded-[18px] border-2 border-dashed border-[#252525] shadow-[2px_2px_0px_#252525] p-3 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-sm text-[10px] text-on-surface-variant font-black uppercase tracking-wider">Pulang (Out)</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">logout</span>
+</div>
+<div class="my-1">
+<span class="font-headline-md text-headline-md text-[#252525] font-black opacity-40">-- : --</span>
+</div>
+<div class="mt-1">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 bg-[#eae8e3] rounded-md border border-[#252525] text-[10px] font-extrabold text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+            Belum Tercatat
+          </span>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Interactive Action Buttons (Asymmetric Double Stack) -->
+<div class="flex flex-col gap-space-sm mb-space-xl">
+<!-- Active Check-out Button (Celebratory Action) -->
+<button class="w-full min-h-[56px] py-3.5 px-space-md rounded-full bg-[#FFD6C2] border-2 border-[#252525] shadow-[4px_4px_0px_#252525] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0px_#252525] transition-all flex items-center justify-center gap-2 group cursor-pointer" id="btnCheckOut">
+<span class="w-8 h-8 rounded-full bg-[#FFE69A] border-2 border-[#252525] flex items-center justify-center shadow-[1px_1px_0px_#252525] group-active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px] text-[#252525]">photo_camera</span>
+</span>
+<span class="font-label-lg text-label-lg text-[#252525] font-black tracking-tight">
+        Rekam Check Out Sekarang
+      </span>
+<span class="material-symbols-outlined text-[20px] text-[#252525] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<!-- Completed Check-in Badge/Button -->
+<div class="w-full min-h-[48px] py-2.5 px-space-md rounded-full bg-[#D7EBCB] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-full bg-[#FFFDF8] border border-[#252525] flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-[#252525]" style="font-variation-settings: 'FILL' 1;">check</span>
+</span>
+<span class="font-label-md text-label-md text-[#252525] font-extrabold">Presensi Masuk Berhasil</span>
+</div>
+<span class="font-label-sm text-label-sm text-[#252525] font-bold bg-[#FFFDF8] px-2 py-0.5 rounded-full border border-[#252525]">
+        08:15 WIB
       </span>
 </div>
-<!-- Attendance Metrics Grid -->
-<div class="grid grid-cols-3 gap-2 bg-surface-container-low rounded-xl p-3">
-<!-- Jam Masuk -->
-<div class="flex flex-col items-center justify-center text-center p-1">
-<div class="flex items-center space-x-1 text-secondary mb-1">
-<span class="material-symbols-outlined text-[16px]">login</span>
-<span class="font-label-sm text-label-sm uppercase tracking-wider">Masuk</span>
 </div>
-<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">08:55</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Tepat Waktu</span>
+<!-- Attendance Summary Metrics (Playful 3-Col Pastel Mini Cards) -->
+<div class="mb-space-xl">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-primary" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<h2 class="font-headline-md text-headline-md text-on-surface font-extrabold">Rekap Bulan Ini</h2>
 </div>
-<!-- Jam Pulang -->
-<div class="flex flex-col items-center justify-center text-center p-1 bg-surface-container-lowest rounded-lg shadow-sm">
-<div class="flex items-center space-x-1 text-on-primary-container mb-1">
-<span class="material-symbols-outlined text-[16px]">logout</span>
-<span class="font-label-sm text-label-sm uppercase tracking-wider">Pulang</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Okt 2024</span>
 </div>
-<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">08:56</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Selesai Kerja</span>
-</div>
-<!-- Durasi -->
-<div class="flex flex-col items-center justify-center text-center p-1">
-<div class="flex items-center space-x-1 text-on-surface-variant mb-1">
-<span class="material-symbols-outlined text-[16px]">schedule</span>
-<span class="font-label-sm text-label-sm uppercase tracking-wider">Durasi</span>
-</div>
-<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">0j 1m</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">Total Jam</span>
-</div>
-</div>
-<!-- Symmetrical Photo Verification Section -->
-<div class="space-y-2 pt-1">
+<div class="grid grid-cols-3 gap-2.5">
+<!-- Card 1: Hadir -->
+<div class="bg-[#D7EBCB] rounded-[20px] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] p-3 flex flex-col justify-between min-h-[92px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#252525] transition-all">
 <div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface">Dokumentasi Verifikasi</span>
-<span class="font-label-sm text-label-sm text-secondary flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">face</span> Terverifikasi Biometrik
-        </span>
+<span class="font-label-sm text-[11px] text-[#252525] font-extrabold">Hadir</span>
+<span class="material-symbols-outlined text-[16px] text-[#252525]">task_alt</span>
 </div>
-<div class="grid grid-cols-2 gap-3">
-<!-- Foto Masuk -->
-<div class="flex flex-col space-y-1.5">
-<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-container shadow-sm group">
-<img class="w-full h-full object-cover" data-alt="Close-up biometric check-in verification selfie portrait of an energetic young Indonesian male corporate trainee inside a bright, modern corporate office reception with soft daylight ambient lighting and clean architectural interior." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQcm94N9Un2KfT8hiNc3y420ZYLpyS8CfEyduDQDO0k4MbN20fw732jfWqyDP4R7fuNYwrv8qdA_sXXq9Y9zuBbAyf_3-AeZcLMAr3uvaCmfzRPTM1I1ZQ1l-X7S-_6prx9wHi0LuRlZc9Mjzanchfjg06R_pPFRxtj9NbdaN0TIjJdulyoVsxjCOuDijoUEKy9FuSCCTgLbsGCXjiTAn7NbiHSaUhjF_m2ytGydI"/>
-<div class="absolute top-2 right-2 bg-secondary text-on-secondary rounded-full p-0.5 shadow-md flex items-center justify-center">
-<span class="material-symbols-outlined text-[14px]">done</span>
-</div>
-<div class="absolute bottom-1.5 inset-x-1.5 bg-primary/80 backdrop-blur-sm rounded px-1.5 py-0.5 text-center">
-<span class="font-label-sm text-label-sm text-on-primary">08:55 WIB</span>
+<div class="mt-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[#252525] font-black">18</span>
+<span class="text-[11px] font-bold text-[#252525]">Hari</span>
 </div>
 </div>
-<div class="flex items-center justify-between px-0.5">
-<span class="font-label-md text-label-md text-on-surface">Foto Masuk</span>
-<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<!-- Card 2: Terlambat -->
+<div class="bg-[#FFE69A] rounded-[20px] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] p-3 flex flex-col justify-between min-h-[92px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#252525] transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-[#252525] font-extrabold">Terlambat</span>
+<span class="material-symbols-outlined text-[16px] text-[#252525]">timer_off</span>
+</div>
+<div class="mt-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[#252525] font-black">1</span>
+<span class="text-[11px] font-bold text-[#252525]">Kali</span>
 </div>
 </div>
-<!-- Foto Pulang -->
-<div class="flex flex-col space-y-1.5">
-<div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-surface-container shadow-sm group">
-<img class="w-full h-full object-cover" data-alt="Formal attendance check-out verification selfie photograph of an Indonesian young professional in a neat collared shirt standing in front of office partition wall under gentle indoor fluorescents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFIQJnEvzV2XEmId8velNxOihFU7M_crskfm5tpGVPw45UCF03_nOYZjMLeJtj3CQEg_88OZyqf3LTq1Rb73MruAwfuYpezMAYGgYeoAx26K2LPcN3d8PPSxIRGzyuChB1Mm3nlafOSUTDuIutZMJgG9nN-Ak5YvEChjSEWpTFnLsN7CWtMrvnAVrsThWqRsfhnl69ijSjqIQxk85glRftv1VZPeXW98K882Dc1VI"/>
-<div class="absolute top-2 right-2 bg-secondary text-on-secondary rounded-full p-0.5 shadow-md flex items-center justify-center">
-<span class="material-symbols-outlined text-[14px]">done</span>
+<!-- Card 3: Sisa Hari -->
+<div class="bg-[#E6D9F7] rounded-[20px] border-2 border-[#252525] shadow-[3px_3px_0px_#252525] p-3 flex flex-col justify-between min-h-[92px] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0px_#252525] transition-all">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-[11px] text-[#252525] font-extrabold">Sisa Kerja</span>
+<span class="material-symbols-outlined text-[16px] text-[#252525]">event_upcoming</span>
 </div>
-<div class="absolute bottom-1.5 inset-x-1.5 bg-primary/80 backdrop-blur-sm rounded px-1.5 py-0.5 text-center">
-<span class="font-label-sm text-label-sm text-on-primary">08:56 WIB</span>
-</div>
-</div>
-<div class="flex items-center justify-between px-0.5">
-<span class="font-label-md text-label-md text-on-surface">Foto Pulang</span>
-<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<div class="mt-1">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-[#252525] font-black">4</span>
+<span class="text-[11px] font-bold text-[#252525]">Hari</span>
 </div>
 </div>
 </div>
 </div>
+<!-- Recent Attendance History List -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-headline-md text-on-surface font-extrabold">Presensi Pekan Ini</span>
+<span class="inline-block animate-spin text-sm" style="animation-duration: 6s;">✨</span>
 </div>
-<!-- History Shortcut Action Button -->
-<div class="pt-2">
-<button class="w-full min-h-[52px] bg-surface-container-lowest hover:bg-surface-container-low text-primary active:scale-[0.98] transition-all rounded-xl shadow-sm flex items-center justify-center space-x-2 py-3 px-4" type="button">
-<span class="material-symbols-outlined text-[20px] text-primary">history</span>
-<span class="font-label-lg text-label-lg tracking-wide">Lihat Riwayat Presensi</span>
-</button>
+<button class="font-label-sm text-label-sm text-primary font-extrabold hover:underline">
+        Lihat Semua
+      </button>
 </div>
-</div></main><div class="fixed bottom-0 inset-x-0 z-50 pointer-events-none pb-safe flex justify-center items-center h-10"><div class="w-32 h-1 rounded-full bg-on-surface/25"></div></div></body></html>
+<!-- History Tile 1: Rabu -->
+<div class="bg-surface-container-lowest rounded-[18px] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] p-3.5 flex items-center justify-between active:translate-x-[1px] active:translate-y-[1px] transition-all">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#D7EBCB] border-2 border-[#252525] flex items-center justify-center font-black text-sm text-[#252525]">
+          23
+        </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-extrabold">Rabu, 23 Okt</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">08:20 — 17:35 WIB</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-[#D7EBCB] rounded-full border-[1.5px] border-[#252525] shadow-[1px_1px_0px_#252525]">
+<span class="material-symbols-outlined text-[14px] text-[#252525]">check_circle</span>
+<span class="font-label-sm text-[11px] text-[#252525] font-black uppercase">Hadir</span>
+</div>
+</div>
+<!-- History Tile 2: Selasa -->
+<div class="bg-surface-container-lowest rounded-[18px] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] p-3.5 flex items-center justify-between active:translate-x-[1px] active:translate-y-[1px] transition-all">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#B8E6F5] border-2 border-[#252525] flex items-center justify-center font-black text-sm text-[#252525]">
+          22
+        </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-extrabold">Selasa, 22 Okt</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">08:10 — 17:30 WIB</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-[#D7EBCB] rounded-full border-[1.5px] border-[#252525] shadow-[1px_1px_0px_#252525]">
+<span class="material-symbols-outlined text-[14px] text-[#252525]">check_circle</span>
+<span class="font-label-sm text-[11px] text-[#252525] font-black uppercase">Hadir</span>
+</div>
+</div>
+<!-- History Tile 3: Senin -->
+<div class="bg-surface-container-lowest rounded-[18px] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] p-3.5 flex items-center justify-between active:translate-x-[1px] active:translate-y-[1px] transition-all">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-[#FFE69A] border-2 border-[#252525] flex items-center justify-center font-black text-sm text-[#252525]">
+          21
+        </div>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-extrabold">Senin, 21 Okt</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">08:35 — 17:32 WIB</span>
+</div>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-[#FFE69A] rounded-full border-[1.5px] border-[#252525] shadow-[1px_1px_0px_#252525]">
+<span class="material-symbols-outlined text-[14px] text-[#252525]">schedule</span>
+<span class="font-label-sm text-[11px] text-[#252525] font-black uppercase">Terlambat</span>
+</div>
+</div>
+</div>
+<!-- Delighter Floating Quick Tip Banner -->
+<div class="mt-space-lg p-3 bg-[#E6D9F7] rounded-[18px] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-[#FFFDF8] border-2 border-[#252525] flex items-center justify-center flex-shrink-0 text-base">
+      💡
+    </div>
+<p class="font-body-sm text-body-sm text-[#252525] font-semibold leading-tight">Data presensi dan foto tersimpan aman di penyimpanan lokal perangkat.</p>
+</div>
+</div>
+<script>
+  // Simple live ticking clock simulation for delight
+  function updateLiveClock() {
+    const clockEl = document.getElementById('liveClock');
+    if (!clockEl) return;
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    clockEl.textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+  }
+  setInterval(updateLiveClock, 1000);
+  updateLiveClock();
+
+  // Micro-interaction on Check-out button
+  const checkOutBtn = document.getElementById('btnCheckOut');
+  if (checkOutBtn) {
+    checkOutBtn.addEventListener('click', () => {
+      checkOutBtn.classList.add('scale-95');
+      setTimeout(() => {
+        checkOutBtn.classList.remove('scale-95');
+        alert('📸 Kamera presensi siap! Silakan arahkan wajah ke dalam panduan layar.');
+      }, 150);
+    });
+  }
+</script></main><div id="logoutModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-space-md bg-inverse-surface/40 backdrop-blur-sm"><div class="w-full max-w-xs bg-surface-container-lowest rounded-[24px] border-2 border-[#252525] shadow-[4px_4px_0px_#252525] p-5 flex flex-col items-center text-center"><div class="w-12 h-12 rounded-full bg-[#FFD6C2] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] flex items-center justify-center mb-3"><span class="material-symbols-outlined text-[24px] text-[#252525]">logout</span></div><h3 class="font-headline-md text-headline-md text-on-surface font-extrabold mb-1">Keluar dari Akun?</h3><p class="font-body-sm text-body-sm text-on-surface-variant mb-5">Apakah kamu yakin ingin keluar dari akun MyAttend?</p><div class="flex items-center gap-2.5 w-full"><button onclick="document.getElementById('logoutModal').classList.add('hidden')" class="flex-1 py-2.5 px-3 rounded-full bg-[#FFFDF8] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#252525] font-label-md text-label-md text-[#252525] font-extrabold cursor-pointer transition-all">Batal</button><button onclick="document.getElementById('logoutModal').classList.add('hidden'); alert('Berhasil keluar akun.');" class="flex-1 py-2.5 px-3 rounded-full bg-[#FFD6C2] border-2 border-[#252525] shadow-[2px_2px_0px_#252525] active:translate-x-[1px] active:translate-y-[1px] active:shadow-[1px_1px_0px_#252525] font-label-md text-label-md text-[#252525] font-extrabold cursor-pointer transition-all">Ya, Keluar</button></div></div></div><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[2px_2px_0px_#252525]"><div class="pointer-events-auto mb-3 mx-auto max-w-md bg-surface-container-lowest rounded-full p-space-xs flex items-center justify-between shadow-[3px_3px_0px_#252525] border-2 border-[#252525]"><a aria-current="page" class="flex-1 py-space-xs flex flex-col items-center justify-center rounded-full transition-all min-h-[48px] bg-primary-container text-on-primary-container font-bold shadow-[2px_2px_0px_#252525]" data-path="beranda" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Beranda</span></a><a class="flex-1 py-space-xs flex flex-col items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-all min-h-[48px]" data-path="presensi" href="#"><span class="material-symbols-outlined text-[22px]">check_circle</span><span class="font-label-sm text-label-sm mt-0.5">Presensi</span></a><a class="flex-1 py-space-xs flex flex-col items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-all min-h-[48px]" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[22px]">history</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a></div></nav>
+
+
+
+</body></html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100vw;margin:0;padding:0;background-color:#fbf9f4;}body{overscroll-behavior:none;font-family:'Plus Jakarta Sans',sans-serif;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-secondary":"#ffffff","tertiary-container":"#f6dd92","secondary-container":"#b9e7f6","surface-tint":"#765848","on-background":"#1b1c19","inverse-on-surface":"#f2f1ec","secondary":"#386571","on-primary-fixed-variant":"#5c4132","on-secondary-fixed-variant":"#1d4d59","tertiary":"#6e5d1f","primary":"#765848","on-primary":"#ffffff","surface-container-lowest":"#ffffff","on-tertiary":"#ffffff","surface-container-high":"#eae8e3","error":"#ba1a1a","primary-fixed-dim":"#e6beab","on-secondary-fixed":"#001f27","on-tertiary-fixed":"#231b00","on-surface-variant":"#50443f","inverse-primary":"#e6beab","on-error-container":"#93000a","on-secondary-container":"#3c6976","secondary-fixed":"#bceaf9","secondary-fixed-dim":"#a0cedc","on-tertiary-fixed-variant":"#554507","outline":"#82746e","surface-variant":"#e4e2de","error-container":"#ffdad6","on-tertiary-container":"#726022","on-primary-container":"#7a5b4b","tertiary-fixed-dim":"#dcc57c","outline-variant":"#d4c3bc","on-surface":"#1b1c19","surface-bright":"#fbf9f4","background":"#fbf9f4","surface-dim":"#dbdad5","surface-container-highest":"#e4e2de","on-primary-fixed":"#2b160a","on-error":"#ffffff","primary-fixed":"#ffdbca","tertiary-fixed":"#fae195","surface-container":"#efeee9","primary-container":"#ffd6c2","surface":"#fbf9f4","surface-container-low":"#f5f3ee","inverse-surface":"#30312e"},borderRadius:{DEFAULT:"1rem",lg:"2rem",xl:"3rem",full:"9999px"},spacing:{"space-xs":"0.25rem","gutter-sm":"0.75rem",margin:"1.25rem","space-sm":"0.5rem","space-lg":"1.25rem","space-md":"1rem","margin-sm":"1rem",gutter:"1rem","space-xl":"1.75rem"},fontFamily:{"body-sm":["Plus Jakarta Sans"],"label-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-xl-mobile":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"]},fontSize:{"body-sm":["12px",{lineHeight:"16px",fontWeight:"500"}],"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.01em",fontWeight:"700"}],"headline-xl":["32px",{lineHeight:"40px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"600"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"500"}],"label-sm":["11px",{lineHeight:"14px",letterSpacing:"0.04em",fontWeight:"700"}],"headline-md":["18px",{lineHeight:"24px",fontWeight:"700"}],"headline-lg":["22px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"800"}],"headline-xl-mobile":["26px",{lineHeight:"34px",letterSpacing:"-0.02em",fontWeight:"800"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.02em",fontWeight:"700"}]}}}};</script></head><body class="bg-surface text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="MyAttend Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrCxxjp_zaK4bmzZvTKy18SdYmwjNymlcQ6i1LD-_OuEL3lAAss7vvAvTpC4biUT4ZfGOLGnFdhe9ux30rwRV1_LfDc4XkrK8cP1elnYMLHubDbDArIsbyDCPrJ6Jt9hxrranlQEM4BDmSILDx_MTOjKJoDyKhRzh14txGf3PCzFGJc0WUJTWz-rn-okiYSe0TA4QEBRsklLPus5NQa06-rcQbfT7ErXEhey5zTa6WKI"><div class="flex flex-col min-w-0"><span class="font-headline-md text-headline-md text-on-surface leading-none tracking-tight">MyAttend</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Presensi</span></div></div><div class="flex items-center gap-space-sm flex-shrink-0"><button id="btn-logout" type="button" onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container shadow-[2px_2px_0px_#252525] border-2 border-[#252525] font-label-md text-label-md active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#252525] transition-all"><span class="material-symbols-outlined text-[18px]">logout</span><span>Keluar</span></button></div></div></header><main class="flex-1 flex flex-col relative w-full px-margin pt-16 pb-28 bg-surface"><div class="flex flex-col w-full gap-space-lg pb-10">
+<!-- Top Info Card: Attendance Type & Shift Details -->
+<div class="flex flex-col gap-space-sm p-space-md rounded-lg bg-surface-container-lowest shadow-[3px_3px_0px_#252525] border-2 border-[#252525]">
+<div class="flex items-center justify-between gap-space-sm">
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary-container shadow-[2px_2px_0px_#252525] border-2 border-[#252525]">
+<span class="material-symbols-outlined text-[18px]">photo_camera</span>
+<span class="font-label-lg text-label-lg tracking-tight">Presensi Masuk (Check-In)</span>
+</div>
+
+</div>
+<!-- Date, Time and Shift Info Tile -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-DEFAULT bg-surface-container shadow-[2px_2px_0px_#252525] border-2 border-[#252525]">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center flex-shrink-0 text-on-tertiary-container shadow-[1.5px_1.5px_0px_#252525] border-[1.5px] border-[#252525]">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Kamis, 24 Oktober 2024</span>
+<div class="flex items-center gap-1.5">
+<span class="font-headline-md text-headline-md text-on-surface tracking-tight" id="live-time">08:25:12 WIB</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">WIB</span>
+</div>
+</div>
+</div>
+<!-- Policy Notice -->
+<div class="flex items-center gap-2 px-space-sm py-1.5 rounded-full bg-surface-container-low text-on-surface-variant border-[1.5px] border-[#252525]">
+<span class="material-symbols-outlined text-[16px] text-primary">info</span>
+<span class="font-label-sm text-label-sm truncate">Wajib lampirkan foto dokumentasi presensi wajah</span>
+</div>
+</div>
+<!-- Mandatory Photo Documentation Viewfinder Card -->
+<div class="relative flex flex-col p-space-md rounded-lg bg-surface-container-lowest shadow-[4px_4px_0px_#252525] border-2 border-[#252525]">
+<!-- Top Bar inside Card -->
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-on-surface">camera_enhance</span>
+<span class="font-label-lg text-label-lg text-on-surface">Dokumentasi Wajah</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm shadow-[1.5px_1.5px_0px_#252525] border-[1.5px] border-[#252525]">
+        Kamera Depan
+      </span>
+</div>
+<!-- Live Preview / Snapshot Viewfinder Window -->
+<div class="relative w-full aspect-[4/5] rounded-DEFAULT overflow-hidden shadow-[3px_3px_0px_#252525] border-2 border-[#252525] bg-surface-container-high flex flex-col justify-between p-space-sm">
+<!-- Captured Image Placeholder -->
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Selfie photograph of an Indonesian young woman wearing smart business casual clothing smiling pleasantly in a bright modern office lobby, crisp clear lighting with warm pastel tones, neatly framed for work attendance verification portrait" id="camera-photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHDsb4xnsawMddjKXtRiW-SepDdme1U1hKBBgEVE5MIxD0Pt1gtn_MAn0qMyArhVwzAIFkIMUWpgeQfwI2birBJkBmmHJQLCT3VNxe1FJnzrjOSCIGxlnTy4kBssNrjH0_gS0luE1FlhaTeiJyZlHfSmgmEBgvzR4fhW2xK3FJ_Er_byY7CQFjK--38Qzy1lZOgih2Pnj8YJaGx2UhaQ9cgFy1HaCqDTkWacqo_1Y">
+<!-- Decorative Viewfinder Corner Guides (Neo-Brutalist 2px ink accents) -->
+<div class="absolute top-2.5 left-2.5 w-6 h-6 border-t-4 border-l-4 border-[#252525] z-10 pointer-events-none rounded-tl-sm"></div>
+<div class="absolute top-2.5 right-2.5 w-6 h-6 border-t-4 border-r-4 border-[#252525] z-10 pointer-events-none rounded-tr-sm"></div>
+<div class="absolute bottom-2.5 left-2.5 w-6 h-6 border-b-4 border-l-4 border-[#252525] z-10 pointer-events-none rounded-bl-sm"></div>
+<div class="absolute bottom-2.5 right-2.5 w-6 h-6 border-b-4 border-r-4 border-[#252525] z-10 pointer-events-none rounded-br-sm"></div>
+<!-- Center Focus Target Indicator -->
+
+<!-- Top Overlay: Live Status Pill -->
+<div class="relative z-20 flex justify-between items-start w-full">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-lowest/95 text-on-surface shadow-[2px_2px_0px_#252525] border-[1.5px] border-[#252525]">
+<span class="w-2.5 h-2.5 rounded-full bg-[#386571] animate-pulse"></span>
+<span class="font-label-sm text-label-sm">Siap Diunggah</span>
+</div>
+<button aria-label="Ganti Lensa" class="w-8 h-8 rounded-full bg-surface-container-lowest text-on-surface shadow-[2px_2px_0px_#252525] border-[1.5px] border-[#252525] flex items-center justify-center active:translate-x-0.5 active:translate-y-0.5 active:shadow-[0px_0px_0px_#252525]" type="button">
+<span class="material-symbols-outlined text-[18px]">flip_camera_ios</span>
+</button>
+</div>
+<!-- Bottom Overlays: Watermark Timestamp & Storage Notice -->
+<div class="relative z-20 flex flex-col gap-1 w-full">
+<div class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container shadow-[2px_2px_0px_#252525] border-[1.5px] border-[#252525]">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span class="font-label-sm text-label-sm tracking-wider font-extrabold">24/10/2024 • 08:25:12 WIB</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-DEFAULT bg-surface-container-lowest/95 text-on-surface text-label-sm font-label-sm shadow-[1.5px_1.5px_0px_#252525] border-[1.5px] border-[#252525]">
+<span class="material-symbols-outlined text-[15px] text-secondary">folder_open</span>
+<span class="truncate">📁 Foto tersimpan secara lokal di perangkat</span>
+</div>
+</div>
+</div>
+<!-- Viewfinder Controls & Actions -->
+<div class="grid grid-cols-2 gap-space-sm pt-space-md">
+<button class="h-12 px-3 rounded-full bg-surface-container-lowest text-on-surface shadow-[3px_3px_0px_#252525] border-2 border-[#252525] flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#252525] transition-transform font-label-lg text-label-lg" id="btn-retake" type="button">
+<span class="material-symbols-outlined text-[20px] text-primary">replay</span>
+<span>Ambil Ulang</span>
+</button>
+<button class="h-12 px-3 rounded-full bg-secondary-container text-on-secondary-container shadow-[3px_3px_0px_#252525] border-2 border-[#252525] flex items-center justify-center gap-2 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#252525] transition-transform font-label-lg text-label-lg" id="btn-camera" type="button">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+<span>Buka Kamera</span>
+</button>
+</div>
+</div>
+<!-- Attendance Status & Shift Compliance Section -->
+<div class="flex flex-col gap-space-sm">
+<!-- Checklist Badge -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-DEFAULT bg-surface-container-low shadow-[2px_2px_0px_#252525] border-2 border-[#252525]">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center flex-shrink-0 text-on-secondary-container shadow-[1.5px_1.5px_0px_#252525] border-[1.5px] border-[#252525]">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-extrabold truncate">Foto Wajah Terlampir &amp; Valid</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Format JPEG • 1.2 MB tersimpan di memori</span>
+</div>
+</div>
+<!-- Punctuality / Tolerance Card -->
+<div class="flex items-center justify-between p-space-sm rounded-DEFAULT bg-tertiary-fixed text-on-tertiary-fixed shadow-[2px_2px_0px_#252525] border-2 border-[#252525]">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-tertiary-fixed">alarm_on</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Status Kehadiran: Tepat Waktu</span>
+<span class="font-body-sm text-body-sm">Waktu tercatat: 08:25 WIB</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</div>
+</div>
+<!-- Primary Submit & Confirmation Button -->
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<button class="w-full h-14 rounded-full bg-tertiary-container text-on-tertiary-container shadow-[4px_4px_0px_#252525] border-2 border-[#252525] flex items-center justify-center gap-2 active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_#252525] transition-all font-headline-md text-headline-md tracking-tight hover:brightness-105" id="btn-submit" type="button">
+<span>Konfirmasi &amp; Simpan Presensi</span>
+<span class="material-symbols-outlined text-[22px]">arrow_forward</span>
+</button>
+<!-- Subtle Storage Feedback Confirmation Banner -->
+<div class="flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-surface-container-high border-[1.5px] border-[#252525] text-on-surface shadow-[1.5px_1.5px_0px_#252525]" id="toast-banner">
+<span class="material-symbols-outlined text-[16px] text-secondary">database</span>
+<span class="font-label-sm text-label-sm truncate">Data presensi dan foto berhasil disimpan di memori lokal perangkat</span>
+</div>
+</div>
+<!-- Optional Daily Motivation Micro-Card -->
+<div class="flex items-center gap-space-sm p-space-sm rounded-DEFAULT bg-primary-container text-on-primary-container shadow-[2px_2px_0px_#252525] border-2 border-[#252525]">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center flex-shrink-0 shadow-[1.5px_1.5px_0px_#252525] border-[1.5px] border-[#252525]">
+<span class="material-symbols-outlined text-[20px]">workspace_premium</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md">Semangat Bekerja!</span>
+<span class="font-body-sm text-body-sm truncate">Presensi tepat waktu menjaga produktivitas tim hari ini.</span>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const btnSubmit = document.getElementById('btn-submit');
+    const toastBanner = document.getElementById('toast-banner');
+    const btnRetake = document.getElementById('btn-retake');
+    const btnCamera = document.getElementById('btn-camera');
+
+    if (btnSubmit && toastBanner) {
+      btnSubmit.addEventListener('click', function() {
+        btnSubmit.classList.add('translate-x-1', 'translate-y-1');
+        btnSubmit.style.boxShadow = '1px 1px 0px #252525';
+        
+        // Celebration visual toggle
+        toastBanner.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+        toastBanner.innerHTML = `
+          <span class="material-symbols-outlined text-[16px]">check_circle</span>
+          <span class="font-label-sm text-label-sm font-bold">Presensi Tersimpan Sempurna! Selamat bekerja.</span>
+        `;
+        
+        setTimeout(() => {
+          btnSubmit.classList.remove('translate-x-1', 'translate-y-1');
+          btnSubmit.style.boxShadow = '4px 4px 0px #252525';
+        }, 300);
+      });
+    }
+
+    if (btnRetake) {
+      btnRetake.addEventListener('click', function() {
+        const photo = document.getElementById('camera-photo');
+        if (photo) {
+          photo.classList.add('opacity-40');
+          setTimeout(() => photo.classList.remove('opacity-40'), 250);
+        }
+      });
+    }
+
+    if (btnCamera) {
+      btnCamera.addEventListener('click', function() {
+        alert('Membuka kamera perangkat untuk pengambilan foto dokumentasi...');
+      });
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe px-margin pointer-events-none" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[2px_2px_0px_#252525]"><div class="pointer-events-auto mb-3 mx-auto max-w-md bg-surface-container-lowest rounded-full p-space-xs flex items-center justify-between shadow-[3px_3px_0px_#252525] border-2 border-[#252525]"><a class="flex-1 py-space-xs flex flex-col items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-all min-h-[48px]" data-path="beranda" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-sm text-label-sm mt-0.5">Beranda</span></a><a aria-current="page" class="flex-1 py-space-xs flex flex-col items-center justify-center rounded-full transition-all min-h-[48px] bg-primary-container text-on-primary-container font-bold shadow-[2px_2px_0px_#252525]" data-path="presensi" href="#"><span class="material-symbols-outlined text-[22px]">check_circle</span><span class="font-label-sm text-label-sm mt-0.5">Presensi</span></a><a class="flex-1 py-space-xs flex flex-col items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface transition-all min-h-[48px]" data-path="riwayat" href="#"><span class="material-symbols-outlined text-[22px]">history</span><span class="font-label-sm text-label-sm mt-0.5">Riwayat</span></a></div></nav>
+
+
+
+<div id="logout-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-margin hidden"><div class="w-full max-w-sm bg-surface-container-lowest rounded-lg p-space-md shadow-[4px_4px_0px_#252525] border-2 border-[#252525] flex flex-col gap-space-sm"><div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container border-2 border-[#252525] shadow-[1.5px_1.5px_0px_#252525] flex-shrink-0"><span class="material-symbols-outlined text-[20px]">logout</span></div><div class="flex flex-col"><h3 class="font-headline-md text-headline-md text-on-surface tracking-tight leading-none">Keluar dari Akun?</h3></div></div><p class="font-body-md text-body-md text-on-surface-variant">Apakah kamu yakin ingin keluar dari akun MyAttend?</p><div class="grid grid-cols-2 gap-space-sm pt-space-xs"><button type="button" onclick="document.getElementById('logout-modal').classList.add('hidden')" class="h-11 px-3 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md border-2 border-[#252525] shadow-[2px_2px_0px_#252525] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[0px_0px_0px_#252525] transition-all flex items-center justify-center">Batal</button><button type="button" onclick="document.getElementById('logout-modal').classList.add('hidden'); alert('Berhasil keluar dari akun.');" class="h-11 px-3 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md border-2 border-[#252525] shadow-[2px_2px_0px_#252525] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[0px_0px_0px_#252525] transition-all flex items-center justify-center font-bold">Ya, Keluar</button></div></div></div></body></html>

@@ -1,9 +1,15 @@
+import 'dart:async';
+
 import 'package:attendance_app/models/attendance_record.dart';
 import 'package:attendance_app/screens/home/widgets/photo_viewer.dart';
+import 'package:attendance_app/theme/app_colors.dart';
+import 'package:attendance_app/theme/app_dimensions.dart';
+import 'package:attendance_app/theme/app_text_styles.dart';
+import 'package:attendance_app/widgets/neo_brutalist_components.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// Kartu status presensi hari ini (belum masuk, sudah masuk, atau sudah pulang).
+/// Kartu status presensi hari ini bergaya Playful Pastel Neo-Brutalism.
 class AttendanceCard extends StatelessWidget {
   const AttendanceCard({
     super.key,
@@ -12,13 +18,14 @@ class AttendanceCard extends StatelessWidget {
 
   final AttendanceRecord? record;
 
-  String _formatShortDuration(Duration duration) {
+  String _formatDuration(Duration duration) {
     final hours = duration.inHours;
     final minutes = duration.inMinutes.remainder(60);
-    return '${hours}j ${minutes}m';
+    return '$hours jam $minutes menit';
   }
 
   void _openPhoto(BuildContext context, String? path, String title) {
+    if (path == null || path.isEmpty) return;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => PhotoViewer(photoPath: path, title: title),
@@ -28,388 +35,338 @@ class AttendanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-    final dateFormat = DateFormat('EEEE, d MMMM yyyy', 'id_ID');
     final timeFormat = DateFormat('HH:mm', 'id_ID');
     final current = record;
-
-    if (current == null) {
-      return Container(
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: colorScheme.surfaceContainerLowest,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: colorScheme.surfaceContainer),
-          boxShadow: [
-            BoxShadow(
-              color: colorScheme.primary.withValues(alpha: 0.03),
-              blurRadius: 14,
-              offset: const Offset(0, 4),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Text(
-                'Belum Presensi',
-                style: textTheme.labelMedium?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              dateFormat.format(DateTime.now()),
-              style: textTheme.bodyMedium?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 16),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-              decoration: BoxDecoration(
-                color: colorScheme.surfaceContainerLow,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Column(
-                children: [
-                  Icon(
-                    Icons.event_note_outlined,
-                    size: 36,
-                    color: colorScheme.primary,
-                  ),
-                  const SizedBox(height: 10),
-                  Text(
-                    'Belum ada presensi hari ini',
-                    textAlign: TextAlign.center,
-                    style: textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    final checkOut = current.checkOutTime;
-    final duration = current.totalHours;
+    final checkOut = current?.checkOutTime;
     final isDone = checkOut != null;
+    final duration = current?.totalHours;
 
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: colorScheme.surfaceContainerLowest,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: colorScheme.surfaceContainer),
-        boxShadow: [
-          BoxShadow(
-            color: colorScheme.primary.withValues(alpha: 0.03),
-            blurRadius: 14,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
+    final statusText = current == null
+        ? 'BELUM PRESENSI'
+        : isDone
+            ? 'SELESAI'
+            : 'SUDAH MASUK';
+    final statusColor = current == null
+        ? AppColors.white
+        : isDone
+            ? AppColors.mintGreen
+            : AppColors.butterYellow;
+
+    return NeoBrutalistCard(
+      backgroundColor: AppColors.skyBlue,
+      padding: const EdgeInsets.all(AppDimensions.spaceLg),
+      shadowOffset: AppDimensions.shadowOffsetLg,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Lencana status harian
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: BoxDecoration(
-              color: isDone
-                  ? colorScheme.secondaryContainer
-                  : colorScheme.surfaceContainer,
-              borderRadius: BorderRadius.circular(999),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  isDone ? Icons.check_circle_outline : Icons.schedule,
-                  size: 16,
-                  color: isDone
-                      ? colorScheme.onSecondaryContainer
-                      : colorScheme.primary,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  isDone ? 'Presensi Hari Ini Selesai' : 'Sudah Masuk',
-                  style: textTheme.labelMedium?.copyWith(
-                    color: isDone
-                        ? colorScheme.onSecondaryContainer
-                        : colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            dateFormat.format(current.date),
-            style: textTheme.bodyMedium?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
-          ),
-          const SizedBox(height: 16),
-          // Kotak metrik Masuk / Pulang / Durasi
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: _MetricColumn(
-                    icon: Icons.login,
-                    iconColor: colorScheme.secondary,
-                    label: 'MASUK',
-                    value: timeFormat.format(current.checkInTime),
-                    caption: 'Tercatat',
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 6),
-                    decoration: BoxDecoration(
-                      color: colorScheme.surfaceContainerLowest,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: _MetricColumn(
-                      icon: Icons.logout,
-                      iconColor: colorScheme.onSurfaceVariant,
-                      label: 'PULANG',
-                      value: checkOut != null ? timeFormat.format(checkOut) : '--:--',
-                      caption: checkOut != null ? 'Selesai' : 'Menunggu',
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: _MetricColumn(
-                    icon: Icons.access_time,
-                    iconColor: colorScheme.onSurfaceVariant,
-                    label: 'DURASI',
-                    value: duration != null ? _formatShortDuration(duration) : '--',
-                    caption: 'Total Jam',
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 18),
-          Text(
-            'Dokumentasi Foto',
-            style: textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 10),
+          // Baris label waktu real-time & status
           Row(
             children: [
               Expanded(
-                child: _PhotoThumbnailTile(
-                  label: 'Foto Masuk',
-                  timeText: '${timeFormat.format(current.checkInTime)} WIB',
-                  photoPath: current.checkInPhotoPath,
-                  onTap: () => _openPhoto(
-                    context,
-                    current.checkInPhotoPath,
-                    'Foto Masuk',
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppDimensions.spaceMd,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColors.white,
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radiusPill,
+                    ),
+                    border: Border.all(
+                      color: AppColors.inkBlack,
+                      width: AppDimensions.thinBorderWidth,
+                    ),
+                  ),
+                  child: Text(
+                    'WAKTU SAAT INI',
+                    style: AppTextStyles.labelSmall.copyWith(
+                      color: AppColors.inkBlack,
+                    ),
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ),
-              if (checkOut != null) ...[
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _PhotoThumbnailTile(
-                    label: 'Foto Pulang',
-                    timeText: '${timeFormat.format(checkOut)} WIB',
-                    photoPath: current.checkOutPhotoPath,
-                    onTap: () => _openPhoto(
-                      context,
-                      current.checkOutPhotoPath,
-                      'Foto Pulang',
-                    ),
+              const SizedBox(width: AppDimensions.spaceSm),
+              Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppDimensions.spaceMd,
+                  vertical: 6,
+                ),
+                decoration: BoxDecoration(
+                  color: statusColor,
+                  borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
+                  border: Border.all(
+                    color: AppColors.inkBlack,
+                    width: AppDimensions.thinBorderWidth,
                   ),
                 ),
-              ],
+                child: Text(
+                  statusText,
+                  style: AppTextStyles.labelSmall.copyWith(
+                    color: AppColors.inkBlack,
+                  ),
+                ),
+              ),
             ],
           ),
+          const SizedBox(height: AppDimensions.spaceMd),
+          // Kotak jam berjalan terisolasi agar tidak memicu rebuild satu halaman
+          const _LiveClockPill(),
+          const SizedBox(height: AppDimensions.spaceLg),
+          // Dua kotak status Masuk & Pulang
+          Row(
+            children: [
+              Expanded(
+                child: _TodaySlotTile(
+                  title: 'MASUK',
+                  icon: Icons.login_rounded,
+                  timeText: current != null
+                      ? '${timeFormat.format(current.checkInTime)} WIB'
+                      : '--:--',
+                  hasPhoto: current?.checkInPhotoPath != null,
+                  backgroundColor: current != null
+                      ? AppColors.lavender
+                      : AppColors.white,
+                  onTapPhoto: current?.checkInPhotoPath != null
+                      ? () => _openPhoto(
+                            context,
+                            current!.checkInPhotoPath,
+                            'Foto Masuk',
+                          )
+                      : null,
+                ),
+              ),
+              const SizedBox(width: AppDimensions.spaceMd),
+              Expanded(
+                child: _TodaySlotTile(
+                  title: 'PULANG',
+                  icon: Icons.logout_rounded,
+                  timeText: checkOut != null
+                      ? '${timeFormat.format(checkOut)} WIB'
+                      : '--:--',
+                  hasPhoto: current?.checkOutPhotoPath != null,
+                  backgroundColor: isDone
+                      ? AppColors.mintGreen
+                      : AppColors.white,
+                  onTapPhoto: current?.checkOutPhotoPath != null
+                      ? () => _openPhoto(
+                            context,
+                            current!.checkOutPhotoPath,
+                            'Foto Pulang',
+                          )
+                      : null,
+                ),
+              ),
+            ],
+          ),
+          if (duration != null) ...[
+            const SizedBox(height: AppDimensions.spaceMd),
+            Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.spaceMd,
+                vertical: AppDimensions.spaceSm,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
+                border: Border.all(
+                  color: AppColors.inkBlack,
+                  width: AppDimensions.thinBorderWidth,
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Total Durasi Hari Ini',
+                    style: AppTextStyles.labelMedium,
+                  ),
+                  Text(
+                    _formatDuration(duration),
+                    style: AppTextStyles.titleSmall,
+                  ),
+                ],
+              ),
+            ),
+          ],
         ],
       ),
     );
   }
 }
 
-class _MetricColumn extends StatelessWidget {
-  const _MetricColumn({
+class _TodaySlotTile extends StatelessWidget {
+  const _TodaySlotTile({
+    required this.title,
     required this.icon,
-    required this.iconColor,
-    required this.label,
-    required this.value,
-    required this.caption,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final String value;
-  final String caption;
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 13, color: iconColor),
-            const SizedBox(width: 4),
-            Text(
-              label,
-              style: textTheme.labelSmall?.copyWith(
-                color: colorScheme.onSurfaceVariant,
-                fontWeight: FontWeight.w700,
-                letterSpacing: 0.4,
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 4),
-        Text(
-          value,
-          style: textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.bold,
-            color: colorScheme.onSurface,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          caption,
-          style: textTheme.bodySmall?.copyWith(
-            color: colorScheme.onSurfaceVariant,
-            fontSize: 11,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _PhotoThumbnailTile extends StatelessWidget {
-  const _PhotoThumbnailTile({
-    required this.label,
     required this.timeText,
-    required this.photoPath,
-    required this.onTap,
+    required this.hasPhoto,
+    required this.backgroundColor,
+    this.onTapPhoto,
   });
 
-  final String label;
+  final String title;
+  final IconData icon;
   final String timeText;
-  final String? photoPath;
-  final VoidCallback onTap;
+  final bool hasPhoto;
+  final Color backgroundColor;
+  final VoidCallback? onTapPhoto;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
-
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(12),
+    return Container(
+      padding: const EdgeInsets.all(AppDimensions.spaceMd),
+      decoration: AppDimensions.cardDecoration(
+        color: backgroundColor,
+        borderRadius: AppDimensions.radiusMd,
+        shadowOffset: AppDimensions.shadowOffsetSm,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: SizedBox(
-              height: 112,
-              width: double.infinity,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  AttendancePhotoImage(photoPath: photoPath),
-                  Positioned(
-                    top: 6,
-                    right: 6,
-                    child: Container(
-                      padding: const EdgeInsets.all(3),
-                      decoration: BoxDecoration(
-                        color: colorScheme.secondary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 12,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    left: 6,
-                    right: 6,
-                    bottom: 6,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colorScheme.primary.withValues(alpha: 0.85),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        timeText,
-                        textAlign: TextAlign.center,
-                        style: textTheme.labelSmall?.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 6),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                label,
-                style: textTheme.bodySmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: colorScheme.onSurface,
+                title,
+                style: AppTextStyles.labelSmall.copyWith(
+                  color: AppColors.inkBlack,
                 ),
               ),
-              Icon(
-                Icons.check_circle_outline,
-                size: 15,
-                color: colorScheme.secondary,
-              ),
+              Icon(icon, size: 16, color: AppColors.inkBlack),
             ],
+          ),
+          const SizedBox(height: AppDimensions.spaceSm),
+          Text(timeText, style: AppTextStyles.titleLarge),
+          const SizedBox(height: AppDimensions.spaceSm),
+          InkWell(
+            onTap: onTapPhoto,
+            borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
+            child: Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppDimensions.spaceSm,
+                vertical: 4,
+              ),
+              decoration: BoxDecoration(
+                color: hasPhoto ? AppColors.mintGreen : AppColors.surfaceMuted,
+                borderRadius: BorderRadius.circular(AppDimensions.radiusPill),
+                border: Border.all(
+                  color: AppColors.inkBlack,
+                  width: AppDimensions.thinBorderWidth,
+                ),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(
+                    hasPhoto
+                        ? Icons.check_circle_outline
+                        : Icons.radio_button_unchecked,
+                    size: 12,
+                    color: AppColors.inkBlack,
+                  ),
+                  const SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      hasPhoto ? 'Lihat Foto' : 'Belum Tercatat',
+                      overflow: TextOverflow.ellipsis,
+                      style: AppTextStyles.labelSmall.copyWith(
+                        color: AppColors.inkBlack,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LiveClockPill extends StatefulWidget {
+  const _LiveClockPill();
+
+  @override
+  State<_LiveClockPill> createState() => _LiveClockPillState();
+}
+
+class _LiveClockPillState extends State<_LiveClockPill> {
+  Timer? _timer;
+  DateTime _now = DateTime.now();
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) {
+        setState(() => _now = DateTime.now());
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final liveClockFormat = DateFormat('HH:mm:ss', 'id_ID');
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppDimensions.spaceLg,
+        vertical: AppDimensions.spaceMd,
+      ),
+      decoration: AppDimensions.cardDecoration(
+        color: AppColors.butterYellow,
+        borderRadius: AppDimensions.radiusPill,
+        shadowOffset: AppDimensions.shadowOffsetSm,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 10,
+            height: 10,
+            decoration: BoxDecoration(
+              color: AppColors.errorRed,
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: AppColors.inkBlack,
+                width: 1.2,
+              ),
+            ),
+          ),
+          const SizedBox(width: AppDimensions.spaceMd),
+          Text(
+            liveClockFormat.format(_now),
+            style: AppTextStyles.headlineLarge.copyWith(
+              fontSize: 30,
+              letterSpacing: 1.0,
+            ),
+          ),
+          const SizedBox(width: AppDimensions.spaceSm),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppDimensions.spaceSm,
+              vertical: 2,
+            ),
+            decoration: BoxDecoration(
+              color: AppColors.white,
+              borderRadius: BorderRadius.circular(
+                AppDimensions.radiusPill,
+              ),
+              border: Border.all(
+                color: AppColors.inkBlack,
+                width: AppDimensions.thinBorderWidth,
+              ),
+            ),
+            child: const Text('WIB', style: AppTextStyles.labelSmall),
           ),
         ],
       ),
