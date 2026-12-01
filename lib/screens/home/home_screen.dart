@@ -19,19 +19,78 @@ class LogoutDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Keluar'),
-      content: const Text('Keluar dari akun?'),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('Batal'),
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.symmetric(horizontal: AppDimensions.spaceXxl),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 360),
+        child: NeoBrutalistCard(
+          backgroundColor: AppColors.warmCream,
+          padding: const EdgeInsets.all(AppDimensions.spaceXl),
+          shadowOffset: AppDimensions.shadowOffsetLg,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: AppColors.softPeach,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppColors.inkBlack,
+                    width: AppDimensions.borderWidth,
+                  ),
+                  boxShadow: AppDimensions.hardShadow(
+                    offset: AppDimensions.shadowOffsetSm,
+                  ),
+                ),
+                child: const Icon(
+                  Icons.logout_rounded,
+                  size: 24,
+                  color: AppColors.inkBlack,
+                ),
+              ),
+              const SizedBox(height: AppDimensions.spaceMd),
+              const Text(
+                'Keluar',
+                style: AppTextStyles.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppDimensions.spaceXs),
+              Text(
+                'Keluar dari akun?',
+                style: AppTextStyles.bodyMedium.copyWith(
+                  color: AppColors.mutedGray,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppDimensions.spaceXl),
+              Row(
+                children: [
+                  Expanded(
+                    child: NeoBrutalistOutlinedButton(
+                      label: 'Batal',
+                      height: 46,
+                      backgroundColor: AppColors.white,
+                      onPressed: () => Navigator.of(context).pop(false),
+                    ),
+                  ),
+                  const SizedBox(width: AppDimensions.spaceMd),
+                  Expanded(
+                    child: NeoBrutalistButton(
+                      label: 'Keluar',
+                      height: 46,
+                      backgroundColor: AppColors.softPeach,
+                      onPressed: () => Navigator.of(context).pop(true),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
-        FilledButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Keluar'),
-        ),
-      ],
+      ),
     );
   }
 }
