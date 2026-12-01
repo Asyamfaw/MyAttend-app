@@ -48,8 +48,8 @@ Ikuti petunjuk `flutter doctor` untuk menyelesaikan komponen Android yang belum 
 Ganti URL berikut dengan URL repository project yang sebenarnya:
 
 ```bash
-git clone https://github.com/USERNAME/REPOSITORY.git
-cd REPOSITORY
+git clone https://github.com/Asyamfaw/MyAttend-app.git
+cd MyAttend-app
 ```
 
 ## 💻 Setup di Windows
